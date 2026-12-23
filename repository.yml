@@ -1,0 +1,23 @@
+---
+-  name: Repository Configuration
+   hosts: all
+   become: true
+   tasks:
+     - name: Add BaseOS repository
+       ansible.builtin.yum_repository:
+         name: BaseOS
+         description: BaseOS Repository
+         baseurl: https://download.fedoraproject.org/pub/fedora/linux/releases/$releasever/Everything/$basearch/os/
+         enabled: true
+         gpgcheck: true
+         gpgkey: https://getfedora.org/static/fedora.gpg
+
+
+     -  name: Add AppStream repository
+        ansible.builtin.yum_repository:
+          name: AppStream
+          description: AppStream Repository
+          baseurl: https://download.fedoraproject.org/pub/fedora/linux/releases/$releasever/Everything/$basearch/os/
+          enabled: true
+          gpgcheck: true
+          gpgkey: https://getfedora.org/static/fedora.gpg  
