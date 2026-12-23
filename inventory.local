@@ -1,0 +1,14 @@
+[proxy]
+ansible1.hl.local ansible_host=192.168.1.11
+
+[webservers]
+ansible2.hl.local ansible_host=192.168.1.12
+ansible3.hl.local ansible_host=192.168.1.13
+
+[database]
+ansible4.hl.local ansible_host=192.168.1.14
+ansible5.hl.local ansible_host=192.168.1.115
+
+[prod:children]
+webservers
+database
